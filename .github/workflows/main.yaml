@@ -33,6 +33,15 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v3
 
+      - name: Free up disk space
+        run: |
+          sudo docker system prune -af --volumes
+          sudo rm -rf /usr/local/lib/android
+          sudo rm -rf /usr/share/dotnet
+          sudo rm -rf /opt/ghc
+          sudo apt-get clean
+          df -h
+          
       - name: Install Utilities
         run: |
           sudo apt-get update
